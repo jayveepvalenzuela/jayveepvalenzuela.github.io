@@ -158,60 +158,6 @@ a {
   }
 }
 
-.intro {
-  @extend %stacked-section;
-  min-height: 100svh;
-
-  &-image-container {
-    width: 100%;
-    margin-bottom: clamp(2rem, calc(1.286rem + 1.905vw), 3rem);
-    @media screen and (min-width: 992px) {
-      height: 50svh;
-    }
-
-    .intro-image {
-      overflow: hidden;
-      aspect-ratio: 4 / 3;
-      background-color: var(--accent);
-      border-radius: 8px;
-
-      @media screen and (min-width: 992px) {
-        aspect-ratio: auto;
-        height: 100%;
-      }
-
-      img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        object-position: center bottom;
-        // sink the figure so the shirt is cropped by the box's overflow: hidden
-        translate: 0 15%;
-      }
-    }
-  }
-
-  &-heading {
-    line-height: 1;
-    font-size: var(--space-lg);
-    margin-bottom: var(--space-lg);
-  }
-
-  &-text {
-    margin-bottom: var(--space-lg);
-
-    p {
-      font-size: clamp(1rem, calc(0.786rem + 0.571vw), 1.3rem);
-    }
-  }
-}
-
-.experience {
-  @extend %stacked-section;
-}
-
 .skills-list {
   grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
   gap: 1.5rem 1rem;
@@ -232,139 +178,6 @@ a {
 
     @media screen and (min-width: 992px) {
       grid-template-columns: 2rem;
-    }
-  }
-}
-
-.grid-list {
-  > li {
-    padding-top: var(--space-md);
-
-    &:not(:last-child) {
-      padding-bottom: var(--space-md);
-      border-bottom: 1px solid var(--border-color);
-    }
-  }
-
-  &-item {
-    @media screen and (min-width: 992px) {
-      grid-template-columns: 30% 1fr;
-    }
-  }
-
-  &-title {
-    font-size: clamp(1.2rem, calc(1.129rem + 0.19vw), 1.3rem);
-    margin-bottom: 0.5rem;
-
-    .spacer {
-      margin-left: clamp(0.25rem, calc(0.071rem + 0.476vw), 0.5rem);
-      margin-right: clamp(0.25rem, calc(0.071rem + 0.476vw), 0.5rem);
-      color: var(--text-secondary);
-    }
-  }
-
-  &-label {
-    font-size: clamp(0.75rem, calc(0.714rem + 0.095vw), 0.8rem);
-    display: block;
-    margin-bottom: 2rem;
-    font-weight: var(--font-weight-bold);
-    color: color-mix(in srgb, var(--text-primary) 52%, var(--background));
-
-    @media screen and (min-width: 992px) {
-      padding-top: 2px;
-      margin-bottom: 0;
-    }
-  }
-}
-
-.experience {
-  &-company-timeline {
-    --timeline-indicator: color-mix(
-      in srgb,
-      var(--text-primary) 35%,
-      var(--background)
-    );
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: 10px;
-      left: 4px;
-      bottom: 10px;
-      width: 1px;
-      background-color: var(--timeline-indicator);
-    }
-
-    li {
-      font-size: clamp(1rem, calc(0.929rem + 0.19vw), 1.1rem);
-      font-weight: var(--font-weight-medium);
-      margin-bottom: 0.5rem;
-      gap: 1rem;
-
-      &::before {
-        content: "";
-        width: 9px;
-        height: 9px;
-        background-color: var(--timeline-indicator);
-        display: inline-block;
-        border-radius: 50%;
-      }
-    }
-  }
-}
-
-.carousel {
-  &-viewport {
-    overflow: hidden;
-    padding: var(--space-md) 0;
-    touch-action: pan-y;
-  }
-
-  &-track {
-    gap: var(--space-sm);
-    will-change: transform;
-
-    .carousel-slide {
-      transition:
-        opacity 150ms,
-        filter 150ms;
-
-      @media (prefers-reduced-motion: reduce) {
-        transition: none;
-      }
-
-      &[inert] {
-        opacity: 0.5;
-        filter: grayscale(1);
-      }
-    }
-  }
-
-  &-slide {
-    flex: 0 0 100%;
-
-    > .works-card {
-      flex: 1;
-    }
-  }
-
-  &-controls {
-    gap: clamp(0.75rem, calc(0.571rem + 0.476vw), 1rem);
-  }
-
-  &-btn {
-    width: clamp(2.75rem, calc(2.571rem + 0.476vw), 3rem);
-    height: clamp(2.75rem, calc(2.571rem + 0.476vw), 3rem);
-    place-items: center;
-    background-color: transparent;
-    border: 1px solid
-      color-mix(in srgb, var(--background) 80%, var(--text-primary));
-    border-radius: 50%;
-    cursor: pointer;
-    transition-property: color;
-
-    &:hover {
-      color: var(--accent);
     }
   }
 }
@@ -426,20 +239,6 @@ a {
     padding: var(--space-sm) var(--space-sm) var(--space-lg);
   }
 
-  &-categories {
-    column-gap: 1rem;
-    margin-bottom: clamp(1.2rem, calc(0.986rem + 0.571vw), 1.5rem);
-
-    li {
-      background-color: var(--accent);
-      color: var(--background);
-      font-size: 0.7rem;
-      padding: 0.25rem 0.5rem;
-      border-radius: 4px;
-      font-weight: var(--font-weight-bold);
-    }
-  }
-
   &-tech {
     column-gap: clamp(1rem, calc(0.643rem + 0.952vw), 1.5rem);
     row-gap: 0.5rem;
@@ -452,59 +251,209 @@ a {
   }
 }
 
-.contact {
-  height: 100vh;
-  overflow: hidden;
+.intro {
+  @extend %stacked-section;
+  min-height: 100svh;
 
-  &-links {
-    margin-bottom: var(--space-lg);
-
-    @media screen and (min-width: 768px) {
-      margin-bottom: 0;
+  &-image-container {
+    width: 100%;
+    margin-bottom: clamp(2rem, calc(1.286rem + 1.905vw), 3rem);
+    @media screen and (min-width: 992px) {
+      height: 50svh;
     }
 
-    .grid {
-      grid-template-columns: repeat(3, auto);
-      gap: clamp(2rem, calc(1.286rem + 1.905vw), 3rem);
+    .intro-image {
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background-color: var(--accent);
+      border-radius: 8px;
 
-      @media screen and (min-width: 768px) {
-        grid-template-columns: repeat(4, auto);
-        width: fit-content;
+      @media screen and (min-width: 992px) {
+        aspect-ratio: auto;
+        height: 100%;
+      }
+
+      img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center bottom;
+        // sink the figure so the shirt is cropped by the box's overflow: hidden
+        translate: 0 15%;
       }
     }
+  }
 
-    a {
-      font-size: 1.2rem;
+  &-heading {
+    line-height: 1;
+    font-size: var(--space-lg);
+    margin-bottom: var(--space-lg);
+  }
+
+  &-text {
+    margin-bottom: var(--space-lg);
+
+    p {
+      font-size: clamp(1rem, calc(0.786rem + 0.571vw), 1.3rem);
+    }
+  }
+}
+
+.experience {
+  @extend %stacked-section;
+}
+
+.experience {
+  &-company-timeline {
+    --timeline-indicator: color-mix(
+      in srgb,
+      var(--text-primary) 35%,
+      var(--background)
+    );
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 4px;
+      bottom: 10px;
+      width: 1px;
+      background-color: var(--timeline-indicator);
+    }
+
+    li {
+      font-size: clamp(1rem, calc(0.929rem + 0.19vw), 1.1rem);
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 0.5rem;
+      gap: 1rem;
+
+      &::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        background-color: var(--timeline-indicator);
+        display: inline-block;
+        border-radius: 50%;
+      }
+    }
+  }
+}
+
+.carousel {
+  &-viewport {
+    overflow: hidden;
+    padding: var(--space-md) 0;
+    touch-action: pan-y;
+  }
+
+  &-slide {
+    flex: 0 0 100%;
+
+    > .works-card {
+      flex: 1;
     }
   }
 
-  &-container {
-    width: 100%;
-  }
+  &-track {
+    gap: var(--space-sm);
+    will-change: transform;
 
-  &-bottom {
-    flex-wrap: wrap;
-    padding-top: var(--space-md);
+    .carousel-slide {
+      transition:
+        opacity 150ms,
+        filter 150ms;
 
-    @media screen and (min-width: 768px) {
-      align-items: end;
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+
+      &[inert] {
+        opacity: 0.5;
+        filter: grayscale(1);
+      }
     }
   }
 
-  .container {
-    height: 100%;
-    flex-wrap: wrap;
+  &-controls {
+    gap: clamp(0.75rem, calc(0.571rem + 0.476vw), 1rem);
   }
 
-  .version {
-    padding-top: var(--space-md);
-    font-weight: var(--font-weight-medium);
-    font-size: 0.8rem;
-    opacity: 0.5;
-    letter-spacing: 1px;
+  &-btn {
+    width: clamp(2.75rem, calc(2.571rem + 0.476vw), 3rem);
+    height: clamp(2.75rem, calc(2.571rem + 0.476vw), 3rem);
+    place-items: center;
+    background-color: transparent;
+    border: 1px solid
+      color-mix(in srgb, var(--background) 80%, var(--text-primary));
+    border-radius: 50%;
+    cursor: pointer;
+    transition-property: color;
 
-    @media screen and (min-width: 768px) {
-      padding-top: 0;
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.pills {
+  gap: 0.75rem;
+  margin-bottom: clamp(1.2rem, calc(0.986rem + 0.571vw), 1.5rem);
+
+  li {
+    background-color: var(--accent);
+    color: var(--background);
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: var(--font-weight-bold);
+  }
+
+  &.experience-tech {
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    margin-bottom: 0;
+  }
+}
+
+.grid-list {
+  > li {
+    padding-top: var(--space-md);
+
+    &:not(:last-child) {
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--border-color);
+    }
+  }
+
+  &-item {
+    @media screen and (min-width: 992px) {
+      grid-template-columns: 30% 1fr;
+    }
+  }
+
+  &-title {
+    font-size: clamp(1.2rem, calc(1.129rem + 0.19vw), 1.3rem);
+    margin-bottom: 0.5rem;
+
+    .spacer {
+      margin-left: clamp(0.25rem, calc(0.071rem + 0.476vw), 0.5rem);
+      margin-right: clamp(0.25rem, calc(0.071rem + 0.476vw), 0.5rem);
+      color: var(--text-secondary);
+    }
+  }
+
+  &-label {
+    font-size: clamp(0.75rem, calc(0.714rem + 0.095vw), 0.8rem);
+    display: block;
+    margin-bottom: 2rem;
+    font-weight: var(--font-weight-bold);
+    color: color-mix(in srgb, var(--text-primary) 52%, var(--background));
+
+    @media screen and (min-width: 992px) {
+      padding-top: 2px;
+      margin-bottom: 0;
     }
   }
 }
@@ -606,7 +555,11 @@ a {
 }
 
 .bg-surface {
-  background-color: color-mix(in srgb, var(--background) 96%, var(--text-primary));
+  background-color: color-mix(
+    in srgb,
+    var(--background) 96%,
+    var(--text-primary)
+  );
 }
 
 .text-uppercase {
@@ -618,5 +571,62 @@ a {
 
   @media screen and (min-width: 992px) {
     display: inline;
+  }
+}
+
+.contact {
+  height: 100vh;
+  overflow: hidden;
+
+  &-links {
+    margin-bottom: var(--space-lg);
+
+    @media screen and (min-width: 768px) {
+      margin-bottom: 0;
+    }
+
+    .grid {
+      grid-template-columns: repeat(3, auto);
+      gap: clamp(2rem, calc(1.286rem + 1.905vw), 3rem);
+
+      @media screen and (min-width: 768px) {
+        grid-template-columns: repeat(4, auto);
+        width: fit-content;
+      }
+    }
+
+    a {
+      font-size: 1.2rem;
+    }
+  }
+
+  &-container {
+    width: 100%;
+  }
+
+  &-bottom {
+    flex-wrap: wrap;
+    padding-top: var(--space-md);
+
+    @media screen and (min-width: 768px) {
+      align-items: end;
+    }
+  }
+
+  .container {
+    height: 100%;
+    flex-wrap: wrap;
+  }
+
+  .version {
+    padding-top: var(--space-md);
+    font-weight: var(--font-weight-medium);
+    font-size: 0.8rem;
+    opacity: 0.5;
+    letter-spacing: 1px;
+
+    @media screen and (min-width: 768px) {
+      padding-top: 0;
+    }
   }
 }
