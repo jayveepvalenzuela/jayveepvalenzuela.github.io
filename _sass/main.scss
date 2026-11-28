@@ -227,8 +227,8 @@ a {
   }
 
   svg {
-    width: clamp(1.5rem, 1.143rem + 0.952vw, 2rem);
-    height: clamp(1.5rem, 1.143rem + 0.952vw, 2rem);
+    width: clamp(1.5rem, calc(1.143rem + 0.952vw), 2rem);
+    height: clamp(1.5rem, calc(1.143rem + 0.952vw), 2rem);
 
     @media screen and (min-width: 992px) {
       grid-template-columns: 2rem;
