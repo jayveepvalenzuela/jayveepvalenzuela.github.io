@@ -8,37 +8,63 @@
       "date": ["2021-05", "Present"],
       "company": "KMC Solutions",
       "position": ["Frontend Developer"],
-      "description": "Built custom extensions and templates for BigCommerce and Shopify client projects."
+      "description": "Built custom extensions and templates for BigCommerce and Shopify client projects.",
+      "tech": [
+        "HTML",
+        "SASS",
+        "JavaScript",
+        "jQuery",
+        "Tailwind CSS",
+        "React",
+        "TypeScript",
+        "Next.js"
+      ]
     },
     {
       "date": ["2020-01", "2021-03"],
       "company": "Mpotech Digital System, Inc.",
       "position": ["Web Developer"],
-      "description": "Developed and maintained websites primarily for online betting platforms."
+      "description": "Developed and maintained websites primarily for online betting platforms.",
+      "tech": ["Sass", "Bootstrap", "jQuery", "Gulp", "Laravel"]
     },
     {
       "date": ["2019-06", "2019-10"],
       "company": "PLDT Global Corporation",
       "position": ["Frontend Developer"],
-      "description": "Built a web app for a telecom company where consumers can avail data packages while traveling abroad."
+      "description": "Built a web app for a telecom company where consumers can avail data packages while traveling abroad.",
+      "tech": ["Sass", "Bootstrap", "jQuery", "MySQL", "Laravel"]
     },
     {
       "date": ["2017-04", "2019-04"],
       "company": "Penbrothers",
       "position": ["Senior Frontend Developer", "Frontend Developer"],
-      "description": "Led the frontend team at a digital marketing agency, collaborating with designers and product managers to ensure sites were production-ready and optimized."
+      "description": "Led the frontend team at a digital marketing agency, collaborating with designers and product managers to ensure sites were production-ready and optimized.",
+      "tech": ["HTML", "CSS", "jQuery", "Bootstrap", "WordPress", "Magento"]
     },
     {
       "date": ["2016-09", "2017-04"],
       "company": "Freelance",
       "position": ["Web Developer"],
-      "description": "Revamped and maintained a Joomla website for an accelerated learning center."
+      "description": "Revamped and maintained a Joomla website for an accelerated learning center.",
+      "tech": ["HTML", "CSS", "jQuery", "PHP", "MySQL", "Joomla"]
     },
     {
       "date": ["2014-07", "2016-07"],
       "company": "Network Economic Service Ventures Philippines, Inc.",
       "position": ["Software Developer", "Graphic and Web Designer"],
-      "description": "Developed several projects including a Zen Cart ecommerce store, handled multiple publishing sites powered by Radiant CMS, and a sales quote mobile app for a well-known furniture store in the Philippines."
+      "description": "Developed several projects including a Zen Cart ecommerce store, handled multiple publishing sites powered by Radiant CMS, and a sales quote mobile app for a well-known furniture store in the Philippines.",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "jQuery",
+        "Bootstrap",
+        "PHP",
+        "MySQL",
+        "Zen Cart",
+        "Radiant CMS",
+        "PhoneGap"
+      ]
     }
   ],
   "projects": [
