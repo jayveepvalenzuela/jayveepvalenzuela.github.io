@@ -13,10 +13,9 @@ layout: default
       {% assign first_name = site.author | split: " " | first %}
       <h1 id="intro-heading" class="heading text-primary intro-heading">Hello, I'm <span class="text-accent">{{ first_name }}</span><span class="sr-only">{{ site.author | remove_first: first_name }}</span>.</h1>
       <div class="intro-text">
-        <p>
-          I'm a web developer with 5+ years of experience based in Manila, Philippines. Currently focused on creating responsive, user-friendly web applications. I enjoy turning ideas and designs into functional digital experiences.
-        </p>
-        <p class="mb-0">In my spare time, I play video games and learn music.</p>
+        {% for paragraph in site.data.bio.about %}
+        <p{% if forloop.last %} class="mb-0"{% endif %}>{{ paragraph }}</p>
+        {% endfor %}
       </div>
     </div>
   </div>
@@ -24,27 +23,47 @@ layout: default
 
 <div class="is-large" aria-hidden="true"></div>
 
+<section class="skills bg-surface is-large relative" aria-labelledby="skills-heading">
+  <div class="container">
+    <h2 id="skills-heading" class="heading text-accent text-uppercase section-title fade-in">Skills</h2>
+    <ul class="grid-list section-title-spacer fade-in">
+      {% for group in site.data.bio.skills %}
+      <li>
+        <article class="grid grid-list-item">
+          <h3 class="grid-list-label text-uppercase">{{ group[0] }}</h3>
+          <ul class="skills-list grid">
+            {% for skill in group[1] %}
+            <li class="flex items-center">{{ skill.img | replace_first: "<svg", '<svg class="text-primary" aria-hidden="true" focusable="false"' }}<span class="skills-list-name">{{ skill.name }}</span></li>
+            {% endfor %}
+          </ul>
+        </article>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
 <section class="experience is-large relative" aria-labelledby="experience-heading">
   <div class="container">
     <h2 id="experience-heading" class="heading text-accent text-uppercase section-title fade-in">Experience</h2>
-    <ul class="experience-timeline section-title-spacer fade-in">
+    <ul class="grid-list section-title-spacer fade-in">
       {% for exp in site.data.bio.experience %}
       <li>
-        <article class="grid experience-timeline-grid">
-          <p class="time text-uppercase">
+        <article class="grid grid-list-item">
+          <p class="grid-list-label text-uppercase">
             <time datetime="{{ exp.date[0] }}">{{ exp.date[0] | append: "-01" | date: "%b %Y" }}</time> -
             {% if exp.date[1] == "Present" %}Present{% else %}<time datetime="{{ exp.date[1] }}">{{ exp.date[1] | append: "-01" | date: "%b %Y" }}</time>{% endif %}
           </p>
           <div>
             {% if exp.position.size > 1 %}
-            <h3 class="heading experience-timeline-title text-primary">{{ exp.company }}</h3>
+            <h3 class="heading grid-list-title text-primary">{{ exp.company }}</h3>
             <ul class="experience-company-timeline relative">
               {% for pos in exp.position %}
               <li class="flex items-center">{{ pos }}</li>
               {% endfor %}
             </ul>
             {% else %}
-            <h3 class="heading experience-timeline-title text-primary">
+            <h3 class="heading grid-list-title text-primary">
               <span>{{ exp.position[0] }}</span>
               <span class="sr-only"> at </span>
               <span aria-hidden="true" class="spacer"> · </span>
@@ -60,7 +79,7 @@ layout: default
   </div>
 </section>
 
-<section class="works is-large relative" aria-roledescription="carousel" aria-labelledby="works-heading">
+<section class="works bg-surface is-large relative" aria-roledescription="carousel" aria-labelledby="works-heading">
   <div class="container fade-in">
     <h2 id="works-heading" class="heading text-accent text-uppercase section-title">Personal Projects</h2>
   </div>

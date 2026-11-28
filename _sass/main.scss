@@ -12,10 +12,10 @@
  *
  */
 @font-face {
-  font-family: 'CabinetGrotesk-Variable';
+  font-family: "CabinetGrotesk-Variable";
   src:
-    url('/assets/fonts/CabinetGrotesk-Variable.woff2') format('woff2'),
-    url('/assets/fonts/CabinetGrotesk-Variable.woff') format('woff');
+    url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2"),
+    url("/assets/fonts/CabinetGrotesk-Variable.woff") format("woff");
   font-weight: 100 900;
   font-display: swap;
   font-style: normal;
@@ -85,7 +85,8 @@ body {
   min-height: 100%;
 }
 
-p, a {
+p,
+a {
   font-size: clamp(1rem, calc(0.929rem + 0.19vw), 1.1rem);
 }
 
@@ -209,39 +210,63 @@ a {
 
 .experience {
   @extend %stacked-section;
+}
 
-  &-timeline {
-    > li {
-      padding-top: var(--space-md);
+.skills-list {
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  gap: 1.5rem 1rem;
 
-      &:not(:last-child) {
-        padding-bottom: var(--space-md);
-        border-bottom: 1px solid var(--border-color);
-      }
+  &-name {
+    font-size: 0.9rem;
+  }
+
+  li {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  svg {
+    width: clamp(1.5rem, 1.143rem + 0.952vw, 2rem);
+    height: clamp(1.5rem, 1.143rem + 0.952vw, 2rem);
+
+    @media screen and (min-width: 992px) {
+      grid-template-columns: 2rem;
     }
+  }
+}
 
-    &-grid {
-      @media screen and (min-width: 992px) {
-        grid-template-columns: 30% 1fr;
-      }
-    }
+.grid-list {
+  > li {
+    padding-top: var(--space-md);
 
-     &-title {
-      font-size: clamp(1.2rem, calc(1.129rem + 0.19vw), 1.3rem);
-      margin-bottom: 0.50rem;
-
-      .spacer {
-        margin-left: clamp(0.25rem, calc(0.071rem + 0.476vw), 0.5rem);
-        margin-right: clamp(0.25rem, calc(0.071rem + 0.476vw), 0.5rem);
-        color: var(--text-secondary);
-      }
+    &:not(:last-child) {
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--border-color);
     }
   }
 
-  .time {
+  &-item {
+    @media screen and (min-width: 992px) {
+      grid-template-columns: 30% 1fr;
+    }
+  }
+
+  &-title {
+    font-size: clamp(1.2rem, calc(1.129rem + 0.19vw), 1.3rem);
+    margin-bottom: 0.5rem;
+
+    .spacer {
+      margin-left: clamp(0.25rem, calc(0.071rem + 0.476vw), 0.5rem);
+      margin-right: clamp(0.25rem, calc(0.071rem + 0.476vw), 0.5rem);
+      color: var(--text-secondary);
+    }
+  }
+
+  &-label {
     font-size: clamp(0.75rem, calc(0.714rem + 0.095vw), 0.8rem);
     display: block;
-    margin-bottom: 0.50rem;
+    margin-bottom: 2rem;
     font-weight: var(--font-weight-bold);
     color: color-mix(in srgb, var(--text-primary) 52%, var(--background));
 
@@ -250,9 +275,15 @@ a {
       margin-bottom: 0;
     }
   }
+}
 
+.experience {
   &-company-timeline {
-    --timeline-indicator: color-mix(in srgb, var(--text-primary) 35%, var(--background));
+    --timeline-indicator: color-mix(
+      in srgb,
+      var(--text-primary) 35%,
+      var(--background)
+    );
 
     &::before {
       content: "";
@@ -265,7 +296,7 @@ a {
     }
 
     li {
-      font-size: clamp(1rem, calc(.929rem + .19vw), 1.1rem);
+      font-size: clamp(1rem, calc(0.929rem + 0.19vw), 1.1rem);
       font-weight: var(--font-weight-medium);
       margin-bottom: 0.5rem;
       gap: 1rem;
@@ -294,7 +325,9 @@ a {
     will-change: transform;
 
     .carousel-slide {
-      transition: opacity 150ms, filter 150ms;
+      transition:
+        opacity 150ms,
+        filter 150ms;
 
       @media (prefers-reduced-motion: reduce) {
         transition: none;
@@ -324,7 +357,8 @@ a {
     height: clamp(2.75rem, calc(2.571rem + 0.476vw), 3rem);
     place-items: center;
     background-color: transparent;
-    border: 1px solid color-mix(in srgb, var(--background) 80%, var(--text-primary));
+    border: 1px solid
+      color-mix(in srgb, var(--background) 80%, var(--text-primary));
     border-radius: 50%;
     cursor: pointer;
     transition-property: color;
@@ -336,13 +370,18 @@ a {
 }
 
 .works {
-  background-color: color-mix(in srgb, var(--background) 96%, var(--text-primary));
   margin-bottom: -100svh;
   z-index: 100;
 
   &-card {
-    background-color: color-mix(in srgb, var(--background) 88%, var(--text-primary));
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.08);
+    background-color: color-mix(
+      in srgb,
+      var(--background) 88%,
+      var(--text-primary)
+    );
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.08),
+      0 4px 6px -4px rgba(0, 0, 0, 0.08);
     border-radius: 8px;
     border: 1px solid var(--border-color);
   }
@@ -351,7 +390,7 @@ a {
     padding: var(--space-md) var(--space-sm) var(--space-sm);
 
     .heading {
-      font-size: clamp(1.2rem, calc(1.129rem + .19vw), 1.3rem);
+      font-size: clamp(1.2rem, calc(1.129rem + 0.19vw), 1.3rem);
     }
 
     a {
@@ -564,6 +603,10 @@ a {
 
 .text-primary {
   color: var(--text-primary);
+}
+
+.bg-surface {
+  background-color: color-mix(in srgb, var(--background) 96%, var(--text-primary));
 }
 
 .text-uppercase {

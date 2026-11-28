@@ -4,6 +4,7 @@
     "build": "esbuild src/js/main.js --minify --outdir=assets/js"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "esbuild": "0.28.2"
   }
 }
