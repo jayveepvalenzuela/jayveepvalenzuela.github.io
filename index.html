@@ -171,10 +171,10 @@ layout: default
             </li>
           </ul>
         </nav>
-        <div class="version text-uppercase" aria-hidden="true">
-          <span>Version {{ site.version }}</span>
-        </div>
       </div>
+      <footer class="version text-uppercase">
+        <span>&copy; {{ site.time | date: '%Y' }} {{ site.author }} &middot; Version {{ site.version }}</span>
+      </footer>
     </div>
   </div>
 </section>

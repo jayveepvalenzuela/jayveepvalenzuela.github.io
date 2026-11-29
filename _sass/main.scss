@@ -581,10 +581,6 @@ a {
   &-links {
     margin-bottom: var(--space-lg);
 
-    @media screen and (min-width: 768px) {
-      margin-bottom: 0;
-    }
-
     .grid {
       grid-template-columns: repeat(3, auto);
       gap: clamp(2rem, calc(1.286rem + 1.905vw), 3rem);
@@ -624,9 +620,5 @@ a {
     font-size: 0.8rem;
     opacity: 0.5;
     letter-spacing: 1px;
-
-    @media screen and (min-width: 768px) {
-      padding-top: 0;
-    }
   }
 }
