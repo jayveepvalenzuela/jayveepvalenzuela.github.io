@@ -31,7 +31,7 @@ links:
   github: "https://github.com/jayveepvalenzuela"
   codepen: "https://codepen.io/jayveepvalenzuela"
 theme_color: "#111111"
-version: "2.2.4"
+version: "2.2.5"
 
 # Build settings
 theme: minima
@@ -66,3 +66,8 @@ exclude:
   - src/
   - package.json
   - package-lock.json
+  - README.md
+  - CLAUDE.md
+  - LICENSE
+  - biome.json
+  - graphify-out/

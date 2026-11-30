@@ -412,7 +412,11 @@ a {
   margin-bottom: clamp(1.2rem, calc(0.986rem + 0.571vw), 1.5rem);
 
   li {
-    background-color: color-mix(in srgb, var(--accent) var(--pill-alpha, 25%), transparent);
+    background-color: color-mix(
+      in srgb,
+      var(--accent) var(--pill-alpha, 20%),
+      transparent
+    );
     color: var(--accent);
     font-size: 0.7rem;
     padding: 0.25rem 0.5rem;
@@ -634,7 +638,7 @@ a {
     padding-top: var(--space-md);
     font-weight: var(--font-weight-medium);
     font-size: 0.8rem;
-    opacity: 0.5;
+    color: color-mix(in srgb, var(--text-secondary) 80%, var(--background));
     letter-spacing: 1px;
   }
 }
