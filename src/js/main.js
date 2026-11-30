@@ -70,7 +70,15 @@ function initAnimations() {
     smooth: 1.2,
   });
 
-  for (const el of gsap.utils.toArray(".fade-in")) {
+  gsap.from(".intro .fade-in", {
+    autoAlpha: 0,
+    y: 40,
+    duration: 0.8,
+    ease: "power2.out",
+    stagger: 0.15,
+  });
+
+  for (const el of gsap.utils.toArray(".fade-in:not(.intro .fade-in)")) {
     gsap.from(el, {
       autoAlpha: 0,
       y: 40,

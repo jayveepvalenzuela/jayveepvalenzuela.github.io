@@ -3,7 +3,7 @@ layout: default
 ---
 
 <section class="intro relative flex items-center" aria-labelledby="intro-heading">
-  <div class="container intro-container fade-in">
+  <div class="container intro-container">
     <div class="intro-image-container relative" aria-hidden="true">
       <div class="intro-image relative">
         <img src="/assets/img/jayvee.svg" alt="" width="790" height="1142" fetchpriority="high">
@@ -11,10 +11,10 @@ layout: default
     </div>
     <div class="intro-text-container">
       {% assign first_name = site.author | split: " " | first %}
-      <h1 id="intro-heading" class="heading text-primary intro-heading">Hello, I'm <span class="text-accent">{{ first_name }}</span><span class="sr-only">{{ site.author | remove_first: first_name }}</span>.</h1>
-      <div class="intro-text">
+      <h1 id="intro-heading" class="heading text-primary intro-heading fade-in">Hello, I'm <span class="text-accent">{{ first_name }}</span><span class="sr-only">{{ site.author | remove_first: first_name }}</span>.</h1>
+      <div class="intro-text fade-in">
         {% for paragraph in site.data.bio.about %}
-        <p{% if forloop.last %} class="mb-0"{% endif %}>{{ paragraph }}</p>
+        <p class="{% if forloop.last %} mb-0{% endif %}">{{ paragraph }}</p>
         {% endfor %}
       </div>
     </div>
@@ -113,13 +113,16 @@ layout: default
               </picture>
             </div>
             <div class="works-detail">
-              <ul class="pills flex text-uppercase">
-                {% for category in project.categories %}
-                  <li>{{ category }}</li>
-                {% endfor %}
-              </ul>
+              <div class="works-meta flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M7.24 2h-1.9C3.15 2 2 3.15 2 5.33v1.9c0 2.18 1.15 3.33 3.33 3.33h1.9c2.18 0 3.33-1.15 3.33-3.33v-1.9C10.57 3.15 9.42 2 7.24 2m11.43 0h-1.9c-2.18 0-3.33 1.15-3.33 3.33v1.9c0 2.18 1.15 3.33 3.33 3.33h1.9c2.18 0 3.33-1.15 3.33-3.33v-1.9C22 3.15 20.85 2 18.67 2m0 11.43h-1.9c-2.18 0-3.33 1.15-3.33 3.33v1.9c0 2.18 1.15 3.33 3.33 3.33h1.9c2.18 0 3.33-1.15 3.33-3.33v-1.9c0-2.18-1.15-3.33-3.33-3.33m-11.43 0h-1.9C3.15 13.43 2 14.58 2 16.76v1.9C2 20.85 3.15 22 5.33 22h1.9c2.18 0 3.33-1.15 3.33-3.33v-1.9c.01-2.19-1.14-3.34-3.32-3.34"/></svg>
+                <ul class="works-categories flex text-primary text-uppercase">
+                  {% for category in project.categories %}
+                    <li>{{ category }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
               <p>{{ project.description }}</p>
-              <ul class="works-tech flex text-primary text-uppercase">
+              <ul class="pills works-tech flex text-uppercase">
                 {% for tech in project.tech %}
                   <li>{{ tech }}</li>
                 {% endfor %}

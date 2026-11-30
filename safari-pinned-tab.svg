@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <rect width="256" height="256" fill="#0B0B0C"/>
-  <path fill="#F5F5F5" d="
+  <rect width="256" height="256" fill="#0B0B0C" />
+  <path
+    fill="#F5F5F5"
+    d="
     M 176.552,66.428
     L 176.552,142.028
     Q 176.552,155.468 171.176,166.22
@@ -18,5 +20,6 @@
     Q 144.632,147.572 144.632,142.532
     L 144.632,66.428
     Z
-  "/>
+  "
+  />
 </svg>

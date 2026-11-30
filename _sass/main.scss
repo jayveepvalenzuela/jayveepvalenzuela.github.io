@@ -239,11 +239,21 @@ a {
     padding: var(--space-sm) var(--space-sm) var(--space-lg);
   }
 
-  &-tech {
+  &-meta {
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    margin-bottom: clamp(1.2rem, calc(0.986rem + 0.571vw), 1.5rem);
+
+    > svg {
+      flex-shrink: 0;
+    }
+  }
+
+  &-categories {
     column-gap: clamp(1rem, calc(0.643rem + 0.952vw), 1.5rem);
     row-gap: 0.5rem;
-    font-size: 0.75rem;
     flex-wrap: wrap;
+    margin-bottom: 0;
 
     li {
       font-weight: var(--font-weight-medium);
@@ -402,8 +412,8 @@ a {
   margin-bottom: clamp(1.2rem, calc(0.986rem + 0.571vw), 1.5rem);
 
   li {
-    background-color: var(--accent);
-    color: var(--background);
+    background-color: color-mix(in srgb, var(--accent) var(--pill-alpha, 25%), transparent);
+    color: var(--accent);
     font-size: 0.7rem;
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
@@ -414,6 +424,12 @@ a {
     flex-wrap: wrap;
     margin-top: 1rem;
     margin-bottom: 0;
+  }
+
+  &.works-tech {
+    flex-wrap: wrap;
+    margin-bottom: 0;
+    --pill-alpha: 6%;
   }
 }
 
