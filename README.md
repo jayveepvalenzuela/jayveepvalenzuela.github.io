@@ -21,6 +21,38 @@ bundle exec jekyll serve
 ```
 Site will be available at `http://localhost:4000`. See the [Jekyll docs](https://jekyllrb.com/docs/) for more.
 
+### Build JavaScript
+
+Edit `src/js/main.js`, then build the minified copy into `assets/js/`:
+
+```sh
+npm install
+npm run build
+```
+
+## Project Structure
+
+```
+.
+├── _config.yml        # Jekyll config and site version
+├── _data/
+│   └── bio.json       # Site content (about, experience, projects, skills)
+├── _layouts/
+│   ├── compress.html  # HTML minifier layout
+│   └── default.html   # Main page layout
+├── _sass/             # Stylesheets (base.scss, main.scss)
+├── assets/
+│   ├── fonts/         # Cabinet Grotesk and Satoshi variable fonts
+│   ├── img/           # Avatar, OG image, project previews (AVIF/WebP)
+│   └── js/            # GSAP libraries and built main.js
+├── src/js/main.js     # JavaScript source (excluded from the Jekyll build)
+├── index.html         # Home page
+├── biome.json         # Biome lint/format config
+├── package.json       # esbuild and Biome dev dependencies
+├── Gemfile            # Ruby/Jekyll dependencies
+└── *.png, *.ico, site.webmanifest, browserconfig.xml  # Favicons and app icons
+```
+
 ## License
 
 This project is licensed under the [MIT License](https://github.com/jayveepvalenzuela/jayveepvalenzuela.github.io/blob/main/LICENSE).
