@@ -31,7 +31,7 @@ links:
   github: "https://github.com/jayveepvalenzuela"
   codepen: "https://codepen.io/jayveepvalenzuela"
 theme_color: "#111111"
-version: "2.2.7"
+version: "2.2.8"
 
 # Build settings
 theme: minima

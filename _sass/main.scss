@@ -147,6 +147,14 @@ a {
     font-weight: var(--font-weight-bold);
     letter-spacing: 2px;
 
+    @media screen and (max-width: 991px) {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding-block: 1rem;
+      background-color: inherit;
+    }
+
     &-spacer {
       margin-top: clamp(2rem, calc(0.571rem + 3.81vw), 4rem);
     }
@@ -185,6 +193,14 @@ a {
 .works {
   margin-bottom: -100svh;
   z-index: 100;
+
+  > .container:first-child {
+    @media screen and (max-width: 991px) {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+    }
+  }
 
   &-card {
     background-color: color-mix(
@@ -541,6 +557,12 @@ a {
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .fade-in {
+    visibility: hidden;
   }
 }
 

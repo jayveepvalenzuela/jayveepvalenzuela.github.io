@@ -1,8 +1,6 @@
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 (() => {
-  document.documentElement.classList.replace("no-js", "js");
-
   initAnimations();
   initCarousel();
 })();
